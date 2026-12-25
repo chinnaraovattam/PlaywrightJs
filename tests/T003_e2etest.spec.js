@@ -23,10 +23,19 @@ test.only('Client App login', async ({ page }) => {
    {
     if(await products.nth(i).locator("b").textContent() === productName)
     {
+    //playwright  locators with  text 
      await products.nth(i).locator("text= Add to Cart").click();
      break;
     }
     }
+    await page.locator('[routerlink*="cart"]').click();
+    // .isVisible();   not has auto wait, so have to make wait
+    await page.locator("div li").first().waitFor();
+    //playwright special locators with tag text
+    const bool= await page.locator("h3:has-text('ZARA COAT 3')").isVisible();
+    expect(bool).toBeTruthy();
 
-    await page.pause();
+
+
+    //await page.pause();
  })

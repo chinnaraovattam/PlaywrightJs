@@ -103,7 +103,7 @@ test('Client App login', async ({ page }) => {
   })
 
   //using here the browser context concept to define the browser for number of windows
-   test.only('Child window handle, moving b/n windows', async ({ browser }) => {
+   test('Child window handle, moving b/n windows', async ({ browser }) => {
    const context = await browser.newContext();
    const page = await context.newPage();
    await page.goto("https://rahulshettyacademy.com/loginpagePractise/");

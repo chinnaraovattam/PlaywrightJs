@@ -25,12 +25,13 @@ await page.getByRole("button",{name : 'Submit'}).click()
 await page.getByText("Success! The Form has been submitted successfully!").isVisible();
 await page.getByRole("link",{name : 'Shop'}).click()
 //Filter   & Chaining 
-await locator("app-card").filter({hasText: 'Nokia Edge'}).getByRole("button").click();
+await page.locator("app-card").filter({hasText: 'Nokia Edge'}).getByRole("button").click();
+          //getByRole('link', { name: 'Nokia Edge' })
 
 // locator (css)
 });
 
-test.only('Client App login : PW Locators', async ({ page }) => {
+test('Client App login : PW Locators', async ({ page }) => {
    //js file- Login js, DashboardPage
    const email = "chinnarao.vattam@gmail.com";
    const productName = 'ZARA COAT 3';
@@ -102,3 +103,6 @@ test.only('Client App login : PW Locators', async ({ page }) => {
     //await page.pause();
     
  })
+
+
+ 

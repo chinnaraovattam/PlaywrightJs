@@ -77,8 +77,7 @@ test('Client App login', async ({ page }) => {
    const dropdown = page.locator("select.form-control");
    await dropdown.selectOption("stud");
    //await dropdowm.selectOption("consult");
-   await page.pause()
-
+   //await page.pause()
 
    //Radio button with validation
    await page.locator(".radiotextsty").last().click();

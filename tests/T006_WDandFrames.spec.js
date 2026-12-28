@@ -1,6 +1,6 @@
 const { test, expect } = require("@playwright/test");
 
-test.only(' Hiddn boxes, Web dialogs, Frames and event listeners', async ({page}) =>
+test(' Hiddn boxes, Web dialogs, Frames and event listeners', async ({page}) =>
 {
 await page.goto("https://rahulshettyacademy.com/Automationpractice/");
 //await page.goto("https://google.com");

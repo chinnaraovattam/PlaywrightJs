@@ -6,10 +6,17 @@ const data = JSON.parse(JSON.stringify(require("../Testdata/placeorderTestData.j
 //fixture
 const { customtest } = require("../Testdata/test-base")
 
-test.describe.configure({mode: 'parallel'})
+ /*test files will trigger paralell
+ Individual tests in the files will run in sequence
+ if you wish to run indivdual file tests run in parelell >> test.describe.configure({mode: 'parallel'});
+*/
+
+test.describe.configure({mode: 'parallel'});
+//test.describe.configure({mode: 'serial'});   >> when the test are inter-dependet
+//serial mode: if one dependet test fail, it skips the rest of the scripts in the sequence of flow and saves the execution time
 for(const dataset of data)
 {
-test(`Client App login ${dataset.productName}`, async ({ page }) => {
+test(`@Web Client App login ${dataset.productName}`, async ({ page }) => {
    
      const poManager = new POManager(page);
      const loginPage = poManager.getLoginPage();
@@ -41,7 +48,8 @@ test(`Client App login ${dataset.productName}`, async ({ page }) => {
  });
 }
 
-customtest("Client App login ", async ({ page, testDataForOrder }) => {
+//tags
+customtest("@Web Client App login ", async ({ page, testDataForOrder }) => {
    
      const poManager = new POManager(page);
      const loginPage = poManager.getLoginPage();
@@ -72,5 +80,3 @@ customtest("Client App login ", async ({ page, testDataForOrder }) => {
      
  });
 
- //test files will trigger paralell
- //Individual tests in the files will run in sequence

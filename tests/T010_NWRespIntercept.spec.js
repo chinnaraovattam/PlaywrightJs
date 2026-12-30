@@ -24,7 +24,7 @@ test('Security/Intercepting request', async ({ page }) => {
 })
 
 
-customtest("2. Network Response Intercept", async({authenticatedPage})=>
+customtest("@API 2. Network Response Intercept", async({authenticatedPage})=>
 {
      //Browser send request-> API gives response ->{}-> Response renders on browser
      await authenticatedPage.route("https://rahulshettyacademy.com/api/ecom/order/get-orders-for-customer/*",

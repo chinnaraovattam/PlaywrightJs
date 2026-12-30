@@ -31,6 +31,29 @@ await page.locator("app-card").filter({hasText: 'Nokia Edge'}).getByRole("button
 // locator (css)
 });
 
+test.skip('PW Locators :  ', async ({page}) =>
+{
+await page.goto("https://rahulshettyacademy.com/angularpractice/");
+//check box   by label > getByLabel
+await page.getByLabel("Check me out if you Love IceCreams!").check();
+//Radio buttion    by label > getByLabel
+await page.getByLabel("Student").check();
+//select   by label  > getByLabel
+await page.getByLabel("Gender").selectOption("Male");
+// by getByPlaceholder
+await page.getByPlaceholder("Password").fill("Lohit@5412");
+// by getByRole
+await page.getByRole("button",{name : 'Submit'}).click()
+// by getByText
+await page.getByText("Success! The Form has been submitted successfully!").isVisible();
+await page.getByRole("link",{name : 'Shop'}).click()
+//Filter   & Chaining 
+await page.locator("app-card").filter({hasText: 'Nokia Edge'}).getByRole("button").click();
+          //getByRole('link', { name: 'Nokia Edge' })
+
+// locator (css)
+});
+
 test('Client App login : PW Locators', async ({ page }) => {
    //js file- Login js, DashboardPage
    const email = "chinnarao.vattam@gmail.com";

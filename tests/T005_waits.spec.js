@@ -27,7 +27,7 @@ await locator("app-card").filter({hasText: 'Nokia Edge'}).getByRole("button").cl
 });
 
 //30 seconds -  Default test timeout (from config)
-test(' Default, Global timeout ,customized > test level timeout and customize expect timeout ', async ({page}) =>
+test('@Smoke Default, Global timeout ,customized > test level timeout and customize expect timeout ', async ({page}) =>
 {
 //config has 30 sec timeout, if it is not sufficiant, cutomized at test level timeout 60 sec, 
 //once any page eliment takes beyond 60 sec/1 minues, test will fail

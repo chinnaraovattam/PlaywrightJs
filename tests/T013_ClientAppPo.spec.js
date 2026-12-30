@@ -4,7 +4,7 @@ const { POManager } = require("../pageobjects/POManager");
 //Json -> String -> js object
 const dataset = JSON.parse(JSON.stringify(require("../Testdata/placeorder.json")));
 
-test("Client App login with one set data of json", async ({ page }) => {
+test("@Web Client App login with one set data of json", async ({ page }) => {
    
      const poManager = new POManager(page);
      const loginPage = poManager.getLoginPage();

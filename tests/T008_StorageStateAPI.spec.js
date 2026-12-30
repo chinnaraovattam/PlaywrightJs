@@ -45,7 +45,7 @@ test('@Client App login 1', async () => {
     
     });
 
-    test(' login 2', async () => {    
+    test('@Smoke login 2', async () => {    
     const productName = 'ZARA COAT 3';
 
     const page = await webContext.newPage();

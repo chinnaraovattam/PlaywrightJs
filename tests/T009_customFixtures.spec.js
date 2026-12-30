@@ -1,5 +1,5 @@
 const { expect } = require("@playwright/test");
-const { customtest } = require("../Utils/fixtures.spec.js");
+const { customtest } = require("../Utils/fixtures.js");
 
 // 1.Storage state  2.Script injection  3.Custom fixtures
 customtest('Fixtures demo', async ({ authenticatedPage, createOrder ,testDataForOrder}) => 

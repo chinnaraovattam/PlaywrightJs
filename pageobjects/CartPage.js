@@ -1,0 +1,32 @@
+
+const { expect } = require('@playwright/test');
+
+class CartPage{
+constructor(page)
+{    
+    this.page = page;
+    this.cartProducts = page.locator("div li").first();
+    this.productsText = page.locator(".card-body b");
+    this.checkoutbtn = page.locator("text=Checkout");
+    }
+
+ async getProductLocator(productName)
+{
+    return  this.page.locator( 'h3', {hasText: productName});
+}
+
+async VerifyProductIsDisplayed(productName)
+{   
+    await this.cartProducts.waitFor({ state: 'visible' });
+    await expect(this.page.getByText(productName)).toBeVisible(); 
+    //const bool =await this.getProductLocator(productName).isVisible();
+    //expect(bool).toBeTruthy();
+}
+
+
+async checkout(){    
+    await this.checkoutbtn.click();
+}
+
+}
+module.exports = {CartPage};

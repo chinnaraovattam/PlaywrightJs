@@ -1,5 +1,5 @@
 const {expect} = require('@playwright/test');
-const { customtest } = require("../Utils/fixtures.spec.js");
+const { customtest } = require("../Utils/fixtures.js");
 
  
 //create order is success

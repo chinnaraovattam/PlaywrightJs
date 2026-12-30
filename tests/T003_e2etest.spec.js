@@ -69,6 +69,7 @@ test('Client App login', async ({ page }) => {
       }
     }
     await page.locator(".action__submit").click();
+    
     await expect(page.locator(".hero-primary")).toHaveText(" Thankyou for the order. ");
     //chain css  : " .css .css"
     const referenceOrderId = await page.locator(".em-spacer-1 .ng-star-inserted").textContent();

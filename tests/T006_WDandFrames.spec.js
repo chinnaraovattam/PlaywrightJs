@@ -28,3 +28,45 @@ const numberOfSubscriber =await framePage.locator(".text h2").textContent();
 console.log(numberOfSubscriber.split(" ")[1])
 
 });
+
+
+test("Screenshots ", async ({page}) =>
+{
+await page.goto("https://rahulshettyacademy.com/Automationpractice/");
+await expect(page.locator("#displayed-text")).toBeVisible();
+
+//Capture specific element or locator level
+await page.locator("#displayed-text").screenshot({path : 'Hiddentextbox.png'});
+await page.locator("#hide-textbox").click();
+
+
+//Capture full screen
+await page.screenshot({path : 'screenshot.png'});
+
+await expect(page.getByPlaceholder("Hide/Show Example")).toBeHidden();
+
+});
+
+
+
+//Base line sceen shots >> exceute test and compare the screenshots with baseline
+test("Visual comparision/testing ", async ({page}) =>
+{
+await page.goto("https://www.rediff.com/");
+expect(await page.screenshot()).toMatchSnapshot('Landing.png');
+
+});
+
+test("Visual testing 2 ", async ({page}) =>
+{
+await page.goto("https://flightaware.com/");
+expect(await page.screenshot()).toMatchSnapshot('LandingOn.png');
+
+});
+
+test("Visual testing 3 ", async ({page}) =>
+{
+await page.goto("https://google.com");
+expect(await page.screenshot()).toMatchSnapshot('LandingGoogle.png');
+
+});

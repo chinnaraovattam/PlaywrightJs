@@ -36,7 +36,7 @@ export default defineConfig({
     //browserName: 'chromium',
     trace: 'retain-on-failure', //'on-first-retry' //on
     headless: false,
-    screenshots: 'on', 
+    screenshots: 'only-on-failure', //on , off
    
   },
 

@@ -31,16 +31,16 @@ async searchProductAddCart(productName)
     await this.page.waitForLoadState('networkidle');
 }
 
+async navigateToCart()
+{
+    await this.cart.click();
+}
+
 async navigateToOrders()
 {
     await this.orders.click();
 }
 
-
-async navigateToCart()
-{
-    await this.cart.click();
-}
 
 }
 module.exports = {DashboardPage};

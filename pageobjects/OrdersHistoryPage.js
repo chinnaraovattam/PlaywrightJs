@@ -7,6 +7,7 @@ this.ordersTable = page.locator("tbody");
 this.rows = page.locator("tbody tr");
 this.orderdIdDetails =page.locator(".col-text");
 }
+
 async searchOrderAndSelect(orderId)
 {
 
@@ -14,7 +15,7 @@ async searchOrderAndSelect(orderId)
 for(let i =0; i<await this.rows.count(); ++i)
  {
     const rowOrderId =await this.rows.nth(i).locator("th").textContent();
-    if (orderId.includes(rowOrderId))
+    if (orderId.includes(rowOrderId.split(" ")[0]))
     {
         await this.rows.nth(i).locator("button").first().click();
         break;

@@ -1,19 +1,11 @@
 
 const { test, expect } = require("@playwright/test");
 const { POManager } = require("../pageobjects/POManager");
+//Json -> String -> js object
+const dataset = JSON.parse(JSON.stringify(require("../Testdata/placeorder.json")));
 
-
-test.only('Client App login', async ({ page }) => {
+test("Client App login with one set data of json", async ({ page }) => {
    
-   //test data
-   const username = "chinnarao.vattam@gmail.com";
-   const password = 'Lohit@5412';
-   const productName = 'ZARA COAT 3';
-   const card = "4542993192924242";
-   const cvv = "234";
-   const nameOnCard = "Chinnarao vattam";
-   const coupon = "rahulshettyacademy";
-
      const poManager = new POManager(page);
      const loginPage = poManager.getLoginPage();
      const dashboardPage = poManager.getDashboardPage();
@@ -23,16 +15,16 @@ test.only('Client App login', async ({ page }) => {
 
 
      await loginPage.goTo();
-     await loginPage.validLogin(username,password);
+     await loginPage.validLogin(dataset.username,dataset.password);
      
-     await dashboardPage.searchProductAddCart(productName);
+     await dashboardPage.searchProductAddCart(dataset.productName);
      await dashboardPage.navigateToCart();
 
-    await cartPage.VerifyProductIsDisplayed(productName);
+    await cartPage.VerifyProductIsDisplayed(dataset.productName);
     await cartPage.checkout();
 
-    await ordersReviewPage.checkoutProcess(card,cvv,nameOnCard,coupon)
-    await ordersReviewPage.searchCountryAndSelect(username,"ind","India");
+    await ordersReviewPage.checkoutProcess(dataset.card,dataset.cvv,dataset.nameOnCard,dataset.coupon)
+    await ordersReviewPage.searchCountryAndSelect(dataset.username,"ind","India");
    const orderId = await ordersReviewPage.SubmitAndGetOrderId();
    console.log(orderId);
 
@@ -40,5 +32,5 @@ test.only('Client App login', async ({ page }) => {
    
    await ordersHistoryPage.searchOrderAndSelect(orderId);
    expect(orderId.includes(await ordersHistoryPage.getOrderId())).toBeTruthy();
-    
- })
+     
+ });

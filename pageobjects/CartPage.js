@@ -11,8 +11,9 @@ constructor(page)
     }
 
  async getProductLocator(productName)
-{
+{    //return this.page.locator("h3:has-text('+"productName"+')")
     return  this.page.locator( 'h3', {hasText: productName});
+    //or return  this.page.locator(`h3:has-text('${product}')`);
 }
 
 async VerifyProductIsDisplayed(productName)
@@ -20,6 +21,7 @@ async VerifyProductIsDisplayed(productName)
     await this.cartProducts.waitFor({ state: 'visible' });
     await expect(this.page.getByText(productName)).toBeVisible(); 
     //const bool =await this.getProductLocator(productName).isVisible();
+    // const bool= await page.locator("h3:has-text('ZARA COAT 3')").isVisible();
     //expect(bool).toBeTruthy();
 }
 

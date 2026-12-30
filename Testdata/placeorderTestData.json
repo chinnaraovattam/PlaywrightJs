@@ -1,0 +1,28 @@
+[{
+    "username" : "chinnarao.vattam@gmail.com",
+    "password" : "Lohit@5412",
+   "productName" : "ZARA COAT 3",
+   "card" : "4542993192924241",
+   "cvv" : "231",
+   "nameOnCard" : "Chinnarao vattam",
+   "coupon" : "rahulshettyacademy"
+},
+{
+    "username" : "chinnarao.vattam@gmail.com",
+    "password" : "Lohit@5412",
+   "productName" : "ADIDAS ORIGINAL",
+   "card" : "4542993192924242",
+   "cvv" : "232",
+   "nameOnCard" : "Chinnarao vattam",
+   "coupon" : "rahulshettyacademy"
+},
+{
+    "username" : "chinnarao.vattam@gmail.com",
+    "password" : "Lohit@5412",
+   "productName" : "iphone 13 pro",
+   "card" : "4542993192924243",
+   "cvv" : "233",
+   "nameOnCard" : "Chinnarao vattam",
+   "coupon" : "rahulshettyacademy"
+}
+]

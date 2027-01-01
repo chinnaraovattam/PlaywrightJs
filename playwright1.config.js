@@ -18,13 +18,16 @@ export default defineConfig({
   fullyParallel: true,
   /* Fail the build on CI if you accidentally left test.only in the source code. */
   forbidOnly: !!process.env.CI,
-  /* Retry on CI only */
-  //retries: process.env.CI ? 2 : 0,
-  retries: 2,
 
   /* Opt out of parallel tests on CI. */
   //workers: process.env.CI ? 1 : undefined,
   workers: 3,
+
+  /* Retry on CI only */
+  //retries: process.env.CI ? 2 : 0,
+  retries: 2,
+
+
   /* Shared settings for all the projects below. See https://playwright.dev/docs/api/class-testoptions. */
   /* Maximum time one test can run for */
   timeout: 30 * 1000,
@@ -46,7 +49,7 @@ export default defineConfig({
 
   reporter: [
     ['list'], // Prints step-by-step execution and full failure stack traces in the terminal
-    ['html', { outputFolder: 'playwright-report', open: 'never' }], // Saves HTML report without auto-opening
+    ['html', { outputFolder: 'playwright-report', open: 'never' }],['./my-reporter.ts',{ outputFolder: 'playwright-report', open: 'never' }] // Saves HTML report without auto-opening
   ],
 
   /* Configure projects for major browsers */

@@ -3,16 +3,22 @@
   "version": "1.0.0",
   "description": "",
   "main": "index.js",
-  "scripts": {},
+  "scripts": {
+    "regression": "npx playwright test",
+    "webTest": "npx playwright test --grep '@Web'",
+    "NewConfig": "npx playwright test  --config playwright1.config.js --project=chromium"
+  },
   "keywords": [],
   "author": "",
   "license": "ISC",
   "type": "commonjs",
   "devDependencies": {
     "@playwright/test": "^1.66.1",
-    "@types/node": "^26.6.12"
+    "@types/node": "^26.6.12",
+    "allure-playwright": "^3.17.0",
+    "typescript": "^7.1.2"
   },
   "dependencies": {
-    "exceljs": "^4.4.0"
+    "exceljs": "^1.7.0"
   }
 }
